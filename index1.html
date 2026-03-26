@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fantasy Friendship Trial</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: radial-gradient(circle, #1a1a2e, #0f0f1a);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    border: 2px solid gold;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.7);
+    box-shadow: 0 0 20px gold;
+}
+
+h2 { color: gold; }
+
+button {
+    display: block;
+    margin: 10px auto;
+    padding: 12px;
+    width: 85%;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #3a0ca3, #7209b7);
+    color: white;
+    font-size: 14px;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#nextBtn, #downloadBtn {
+    display: none;
+    background: gold;
+    color: black;
+}
+
+/* Message Box */
+#messageBox {
+    display: none;
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px solid gold;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.05);
+}
+
+#messageBox img {
+    width: 130px;
+    border-radius: 10px;
+}
+
+#messageText {
+    margin-top: 10px;
+    font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2 id="question">Loading...</h2>
+    <div id="options"></div>
+
+    <div id="messageBox">
+        <img id="charImg" src="">
+        <p id="messageText"></p>
+    </div>
+
+    <button id="nextBtn" onclick="nextQuestion()">Next ➜</button>
+    <button id="downloadBtn" onclick="downloadPDF()">📜 Open Scroll</button>
+</div>
+
+<script>
+
+let step = 0;
+
+/* QUESTIONS */
+const questions = [
+
+{
+q: "😴 Who can sleep anytime, anywhere?",
+options: ["Rehana 😏","Muski 😤","Dipali 😎","Meghana 😈"],
+correct: 2,
+img: "dipali.png",
+right: "Correct 😴 Sleep mode: always ON 💤✨",
+wrong: "Wrong 😄 Someone is always ready for nap 😆"
+},
+
+{
+q: "😈 Who is secretly the most dangerous in whole group?",
+options: ["Rehana 😏","Meghana 😈","Muski 😤","Dipali 😎"],
+correct: 0,
+img: "Rehana.png",
+right: "Correct 😈 Everyone suspects others… not Rehana 💀🔥",
+wrong: "Wrong 😂 Danger doesn’t look dangerous 😏"
+},
+
+{
+q: "🍿 Who secretly enjoys others’ drama?",
+options: ["Rehana 😏","Meghana 😈","Dipali 😎","All 😂"],
+correct: 3,
+img: "all.png",
+right: "Correct 😆 No one stops drama… everyone enjoys 🍿🔥",
+wrong: "Wrong 😂 Whole group = audience + actors 💀"
+},
+
+{
+q: "🎬 Who overthinks so much that problem becomes bigger?",
+options: ["Muski 😤","Rehana 😏","Meghana 😈","Dipali 😎"],
+correct: 0,
+img: "muski.png",
+right: "Correct 😂 Small issue → full movie story 🎬💀",
+wrong: "Wrong 😆 Overthinking queen never loses 👑"
+},
+
+{
+q: "📢 Who is most likely to expose everyone’s secrets?",
+options: ["Rutva 📢","Meghana 😈","Muski 😤","Rehana 😏"],
+correct: 0,
+img: "rutva.png",
+right: "Correct 😂 She doesn’t leak secrets… she announces them 📢🔥",
+wrong: "Wrong 😆 Others may hide… she’ll say it LIVE 💀"
+},
+
+{
+q: "👻 Who will die first in horror movie?",
+options: ["Meghana 😈","Dipali 😎","Rutva 📢","Muski 😤"],
+correct: 0,
+img: "Meghana.png",
+right: "Correct 😭 Curiosity killed not just the cat… but Meghana too 😂",
+wrong: "Wrong 😂 Rule 1: Never go ‘let’s check it out’ in horror 😭"
+},
+
+{
+q: "🎭 If Rehanar group was a drama series, what would it be called?",
+options: ["Tension Unlimited","Savage Squad","Innocent but Dangerous","We Will See 😎"],
+correct: 2,
+img: "all.png",
+right: "Correct 😈 Looks simple… but inside full Netflix-level drama 🔥",
+wrong: "Wrong 😂 Rehanar group is not normal… it’s secretly chaotic 👀"
+},
+
+{
+q: "🔥 What defines Rehanar group best?",
+options: ["Tension","Savage Squad","Innocent","Calm"],
+correct: 1,
+img: "all.png",
+right: "Correct 😂 No friendship… only roasting allowed here 🔥😆",
+wrong: "Wrong 😏 This group runs on savage energy only 💀"
+}
+
+];
+
+/* LOAD QUESTION */
+function loadQuestion() {
+let q = questions[step];
+document.getElementById("question").innerText = q.q;
+
+let optDiv = document.getElementById("options");
+optDiv.innerHTML = "";
+
+q.options.forEach((opt, index) => {
+    let btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(index);
+    optDiv.appendChild(btn);
+});
+
+document.getElementById("messageBox").style.display = "none";
+document.getElementById("nextBtn").style.display = "none";
+}
+
+/* CHECK ANSWER */
+function checkAnswer(selected) {
+let q = questions[step];
+
+document.getElementById("charImg").src = q.img;
+
+if (selected === q.correct) {
+    document.getElementById("messageText").innerText = q.right;
+} else {
+    document.getElementById("messageText").innerText = q.wrong;
+}
+
+document.getElementById("messageBox").style.display = "block";
+document.getElementById("nextBtn").style.display = "block";
+}
+
+/* NEXT */
+function nextQuestion() {
+step++;
+if (step < questions.length) {
+    loadQuestion();
+} else {
+    showFinal();
+}
+}
+
+/* FINAL SCREEN */
+function showFinal() {
+document.getElementById("question").innerText = "✨ The Bond Awakens...";
+document.getElementById("options").innerHTML = "";
+
+document.getElementById("charImg").src = "final.png";
+
+document.getElementById("messageText").innerText =
+"🔥 Rehana completed the friendship trial!\nThe scroll has chosen Rehana.";
+
+document.getElementById("messageBox").style.display = "block";
+document.getElementById("downloadBtn").style.display = "block";
+}
+
+/* OPEN PDF */
+function downloadPDF() {
+window.location.href = "secret.pdf";
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
